@@ -1,0 +1,41 @@
+package it.unicam.cs.mpgc.rpg138643;
+
+import java.util.Map;
+
+public abstract class Cliente {
+    private final Map<CriterioGiudizio, Double> pesi;
+    private final double sommaPesi;
+
+    protected Cliente(Map<CriterioGiudizio, Double> pesi) {
+        // controllo: null o vuota
+        if (pesi == null || pesi.isEmpty()) {
+            throw new IllegalArgumentException("La mappa non può essere vuota.");
+        }
+        // controllo: ogni peso > 0
+        boolean pesiPositivi = pesi.values()
+                .stream()
+                .allMatch(valore -> valore > 0);
+        if (!pesiPositivi) {
+            throw new IllegalArgumentException("Tutti i valori della mappa devono essere maggiori di 0");
+        }
+        // this.pesi = copia immutabile
+        this.pesi = Map.copyOf(pesi);
+        // this.sommaPesi = somma dei pesi calcolata con lo stream
+        this.sommaPesi = this.pesi.values()
+                .stream()
+                .mapToDouble(Double::doubleValue)
+                .sum();
+    }
+
+
+    public double giudica(Piatto piatto) {
+        double numeratore = pesi.entrySet()
+                .stream()
+                .mapToDouble(coppia -> coppia.getKey().valuta(piatto) * coppia.getValue())
+                .sum();
+
+        double denominatore = sommaPesi;
+
+        return numeratore / denominatore;
+    }
+}
