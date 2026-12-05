@@ -1,8 +1,6 @@
-package it.unicam.cs.mpgc.rpg138643;
+package it.unicam.cs.mpgc.rpg138643.giudizio;
 
-import java.util.HashMap;
 import java.util.Map;
-import java.util.Random;
 
 public class Critico extends Cliente {
     private static final Map<CriterioGiudizio, Double> PESI = Map.of(

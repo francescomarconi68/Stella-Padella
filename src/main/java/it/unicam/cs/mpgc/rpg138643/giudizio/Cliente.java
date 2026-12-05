@@ -1,4 +1,6 @@
-package it.unicam.cs.mpgc.rpg138643;
+package it.unicam.cs.mpgc.rpg138643.giudizio;
+
+import it.unicam.cs.mpgc.rpg138643.model.Piatto;
 
 import java.util.Map;
 
