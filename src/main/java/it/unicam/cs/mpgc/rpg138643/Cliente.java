@@ -34,6 +34,7 @@ public abstract class Cliente {
                 .mapToDouble(coppia -> coppia.getKey().valuta(piatto) * coppia.getValue())
                 .sum();
 
+        //uso sommaPesi calcolata prima perche il giudizio di un cliente relativo ai criteri e' sempre lo stesso
         double denominatore = sommaPesi;
 
         return numeratore / denominatore;

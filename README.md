@@ -8,13 +8,13 @@ Spiega cosa fa il programma e a cosa serve.
 ## 🚀 Come eseguire il progetto
 
 ### Prerequisiti
-- Java 25 (LTS)
+- Java 27 (LTS)
 - Gradle
 
 ### Istruzioni
 
 ```bash
-git clone <url-del-repository>
+git clone https://github.com/francescomarconi68/Stella-Padella.git 
 cd <nome-cartella>
 ```
 
