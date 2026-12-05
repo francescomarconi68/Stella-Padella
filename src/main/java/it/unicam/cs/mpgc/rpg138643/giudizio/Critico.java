@@ -3,6 +3,7 @@ package it.unicam.cs.mpgc.rpg138643.giudizio;
 import java.util.Map;
 
 public class Critico extends Cliente {
+
     private static final Map<CriterioGiudizio, Double> PESI = Map.of(
             new Correttezza(), 3.0,
             new Qualita(), 3.0,

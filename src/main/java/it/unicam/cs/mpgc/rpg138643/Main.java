@@ -1,4 +1,4 @@
-package it.unicam.cs.mpgc.rpg138643.giudizio;
+package it.unicam.cs.mpgc.rpg138643;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.

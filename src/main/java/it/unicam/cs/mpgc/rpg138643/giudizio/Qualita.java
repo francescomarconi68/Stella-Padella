@@ -1,11 +1,18 @@
 package it.unicam.cs.mpgc.rpg138643.giudizio;
 
+import it.unicam.cs.mpgc.rpg138643.model.Ingrediente;
 import it.unicam.cs.mpgc.rpg138643.model.Piatto;
 
-class Qualita implements CriterioGiudizio {
+public class Qualita implements CriterioGiudizio {
 
     @Override
     public int valuta(Piatto piatto) {
-        throw new UnsupportedOperationException("Qualità non ancora implementata");
+        return (int) Math.round(
+                piatto.getIngredienti()
+                        .stream()
+                        .mapToInt(Ingrediente::getQualita)
+                        .average()
+                        .orElse(0)
+        );
     }
 }
