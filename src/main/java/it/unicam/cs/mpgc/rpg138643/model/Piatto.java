@@ -5,8 +5,9 @@ import java.util.*;
 public class Piatto {
     private final Set<Ingrediente> ingredienti;
     private final String nome;
+    private final Porzione porzione;
 
-    public Piatto(String nome, Set<Ingrediente> ingredienti) {
+    public Piatto(String nome, Set<Ingrediente> ingredienti, Porzione porzione) {
 
         Set<Ingrediente> copia = Set.copyOf(ingredienti);
         if (copia.isEmpty()) {
@@ -17,8 +18,13 @@ public class Piatto {
             throw new IllegalArgumentException("Nome non valido");
         }
 
+        if (porzione == null){
+            throw new IllegalArgumentException("La porzione non può essere null");
+        }
+
         this.ingredienti = copia;
         this.nome = nome.strip().toLowerCase();
+        this.porzione = porzione;
     }
 
     public String getNome() { return nome; }
@@ -26,4 +32,6 @@ public class Piatto {
     public Set<Ingrediente> getIngredienti() {
         return ingredienti; //e' gia immutabile
     }
+
+    public Porzione getPorzione() { return porzione; }
 }

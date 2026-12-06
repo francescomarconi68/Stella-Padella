@@ -8,7 +8,7 @@ public enum Esito {
     MEDIO(5),
     SCARSO(0);
 
-    final double sogliaMinima;
+    private final double sogliaMinima;
 
    Esito(double sogliaMinima) {
         this.sogliaMinima = sogliaMinima;
