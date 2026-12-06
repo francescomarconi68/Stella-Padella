@@ -6,5 +6,9 @@ public interface CriterioGiudizio {
     /**
      * Il valore che rtorna deve essere un intero da 1 a 10
      */
+
+   int PUNTEGGIO_MAX = 10;
+   int PUNTEGGIO_MIN = 0;
+
     int valuta(Piatto piatto);
 }
