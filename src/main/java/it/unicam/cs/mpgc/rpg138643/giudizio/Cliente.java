@@ -29,16 +29,21 @@ public abstract class Cliente {
                 .sum();
     }
 
+    //final perche nessuna sottoclasse puo rompere l'algoritmo principale
+    public final double giudica(Piatto piatto) {
 
-    public double giudica(Piatto piatto) {
         double numeratore = pesi.entrySet()
                 .stream()
                 .mapToDouble(coppia -> coppia.getKey().valuta(piatto) * coppia.getValue())
                 .sum();
 
-        //uso sommaPesi calcolata prima perche il giudizio di un cliente relativo ai criteri e' sempre lo stesso
-        double denominatore = sommaPesi;
+        // i pesi non cambiano quindi la loro somma si calcola solo una volta, il giudizio invece cambia ad ogni piatto
+        double votoBase = numeratore / sommaPesi;
 
-        return numeratore / denominatore;
+        return correggi(piatto, votoBase);
+    }
+
+    protected double correggi(Piatto piatto, double votoBase) {
+        return votoBase;
     }
 }
