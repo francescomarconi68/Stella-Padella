@@ -7,6 +7,7 @@ public interface CriterioGiudizio {
      * Il valore che rtorna deve essere un intero da 1 a 10
      */
 
+    // attributi nell'interfaccia sono sempre static final by default
    int PUNTEGGIO_MAX = 10;
    int PUNTEGGIO_MIN = 0;
 
