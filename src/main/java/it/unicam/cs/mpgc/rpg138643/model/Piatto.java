@@ -3,18 +3,19 @@ package it.unicam.cs.mpgc.rpg138643.model;
 import java.util.*;
 
 public class Piatto {
+    private Ricetta ricetta;
     private final Set<Ingrediente> ingredienti;
     private final String nome;
     private final Porzione porzione;
 
-    public Piatto(String nome, Set<Ingrediente> ingredienti, Porzione porzione) {
+    public Piatto(Ricetta ricetta, Set<Ingrediente> ingredienti, Porzione porzione) {
 
         Set<Ingrediente> copia = Set.copyOf(ingredienti);
         if (copia.isEmpty()) {
             throw new IllegalArgumentException("Il Set di ingredienti non può essere vuoto");
         }
 
-        if (nome == null || nome.isBlank()) {
+        if (ricetta == null) {
             throw new IllegalArgumentException("Nome non valido");
         }
 
@@ -23,11 +24,11 @@ public class Piatto {
         }
 
         this.ingredienti = copia;
-        this.nome = nome.strip().toLowerCase();
+        this.ricetta = ricetta;
         this.porzione = porzione;
     }
 
-    public String getNome() { return nome; }
+    public String getNome() { return this.ricetta.getNome().strip().toLowerCase(); }
 
     public Set<Ingrediente> getIngredienti() {
         return ingredienti; //e' gia immutabile
