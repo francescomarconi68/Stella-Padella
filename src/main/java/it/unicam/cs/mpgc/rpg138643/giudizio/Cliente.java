@@ -11,7 +11,7 @@ public abstract class Cliente {
     protected Cliente(Map<CriterioGiudizio, Double> pesi) {
         // controllo: null o vuota
         if (pesi == null || pesi.isEmpty()) {
-            throw new IllegalArgumentException("La mappa non può essere vuota.");
+            throw new IllegalArgumentException("La mappa non può essere vuota");
         }
         // controllo: ogni peso > 0
         boolean pesiPositivi = pesi.values()
