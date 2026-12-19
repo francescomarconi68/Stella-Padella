@@ -1,6 +1,7 @@
 package it.unicam.cs.mpgc.rpg138643.giudizio;
 
 import it.unicam.cs.mpgc.rpg138643.model.Porzione;
+import it.unicam.cs.mpgc.rpg138643.model.Ricetta;
 
 import java.util.Map;
 
