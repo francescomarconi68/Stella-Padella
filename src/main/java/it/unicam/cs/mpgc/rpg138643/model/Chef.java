@@ -1,0 +1,82 @@
+package it.unicam.cs.mpgc.rpg138643.model;
+
+public class Chef {
+    private final String nome;
+    private Grado grado;
+    private int stelle;
+    private boolean inServizio;
+
+    public Chef(String nome, Grado gradoIniziale) {
+
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome non valido");
+        }
+        if (gradoIniziale == null) {
+            throw new IllegalArgumentException("Il grado non può essere null");
+        }
+
+        this.nome = nome;
+        this.grado = gradoIniziale;
+        this.stelle = 0;
+        this.inServizio = true;
+    }
+
+    private void verificaInServizio() {
+        if (!this.inServizio) {
+            throw new IllegalStateException("Operazione non consentita: lo chef " + nome + " è stato licenziato");
+        }
+    }
+
+    public void promuovi() {
+        verificaInServizio();
+        if (this.grado.isPiuAlto()) {
+            throw new IllegalStateException("Lo chef è già al grado più alto");
+        }
+        this.grado = grado.successivo();
+    }
+
+    public void retrocedi() {
+        verificaInServizio();
+        if (this.grado.isPiuBasso()) {
+            throw new IllegalStateException("Lo chef è già al grado più basso");
+        }
+        this.grado = grado.precedente();
+    }
+
+    public void aggiungiStella() {
+        verificaInServizio();
+        if (!this.grado.isPiuAlto()) {
+            throw new IllegalStateException("Solo un Executive Chef può guadagnare stelle");
+        }
+        this.stelle++;
+    }
+
+    public void perdiStella() {
+        verificaInServizio();
+        if (this.stelle <= 0) {
+            throw new IllegalStateException("Lo chef non ha stelle da perdere");
+        }
+        this.stelle--;
+    }
+
+    public void licenzia() {
+        verificaInServizio();
+        this.inServizio = false;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public Grado getGrado() {
+        return grado;
+    }
+
+    public int getStelle() {
+        return stelle;
+    }
+
+    public boolean isInServizio() {
+        return inServizio;
+    }
+}

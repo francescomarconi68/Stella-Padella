@@ -10,7 +10,7 @@ public enum Esito {
 
     private final double sogliaMinima;
 
-   Esito(double sogliaMinima) {
+    Esito(double sogliaMinima) {
         this.sogliaMinima = sogliaMinima;
     }
 
@@ -20,8 +20,8 @@ public enum Esito {
             throw new IllegalArgumentException("Il voto deve essere tra 0 e 10");
         }
         return Arrays.stream(values())
-                         .filter(es -> voto >= es.sogliaMinima)
-                         .findFirst()
-                         .orElseThrow();
+                .filter(es -> voto >= es.sogliaMinima)
+                .findFirst()
+                .orElseThrow();
     }
 }
