@@ -7,7 +7,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class DispensaTest {
+class DispensaTest {
 
     @Test
     void cercaTrovaENormalizza() {
