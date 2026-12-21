@@ -1,5 +1,7 @@
 package it.unicam.cs.mpgc.rpg138643.model;
 
+import it.unicam.cs.mpgc.rpg138643.utils.Nomi;
+
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
@@ -24,7 +26,7 @@ public class Ricetta {
             throw new IllegalArgumentException("Il tempo previsto della ricetta deve essere maggiore di 0");
         }
 
-        this.nome = nome.strip().toLowerCase();
+        this.nome = Nomi.normalizza(nome);
         this.ingredientiObbligatori = copia;
         this.tempoPrevisto = tempoPrevisto;
     }

@@ -1,5 +1,7 @@
 package it.unicam.cs.mpgc.rpg138643.model;
 
+import it.unicam.cs.mpgc.rpg138643.utils.Nomi;
+
 import java.util.Objects;
 
 public final class Ingrediente {
@@ -13,7 +15,7 @@ public final class Ingrediente {
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("Nome non valido");
         }
-        this.nome = nome.strip().toLowerCase();
+        this.nome = Nomi.normalizza(nome);
 
         //controllo qualita fuori scala
         if (qualita < QUALITA_MIN || qualita > QUALITA_MAX) {

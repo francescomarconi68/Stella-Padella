@@ -1,5 +1,9 @@
 package it.unicam.cs.mpgc.rpg138643.model;
 
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
 public class Chef {
     private final String nome;
     private Grado grado;
@@ -25,6 +29,16 @@ public class Chef {
         if (!this.inServizio) {
             throw new IllegalStateException("Operazione non consentita: lo chef " + nome + " è stato licenziato");
         }
+    }
+
+    public Piatto prepara(Ricetta ricetta, Set<Ingrediente> scelti, Porzione porzione) {
+        verificaInServizio();
+        if (scelti == null) {
+            throw new IllegalArgumentException("Gli ingredienti scelti non possono essere null");
+        }
+
+        int tempoImpiegato = scelti.size();
+        return new Piatto(ricetta, scelti, porzione, tempoImpiegato);
     }
 
     public void promuovi() {
