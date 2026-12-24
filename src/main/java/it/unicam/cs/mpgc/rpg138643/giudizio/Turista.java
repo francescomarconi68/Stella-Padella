@@ -6,6 +6,7 @@ import it.unicam.cs.mpgc.rpg138643.model.Ricetta;
 import java.util.Map;
 
 public class Turista extends Cliente {
+
     private static final Map<CriterioGiudizio, Double> PESI = Map.of(
             new Correttezza(), 1.0,
             new Qualita(), 2.0,
@@ -13,7 +14,7 @@ public class Turista extends Cliente {
             new TempoAttesa(), 3.0
     );
 
-    public Turista () {
+    public Turista() {
         super(PESI);
     }
 }
