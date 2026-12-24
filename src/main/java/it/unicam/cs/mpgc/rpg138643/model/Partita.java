@@ -7,7 +7,7 @@ import it.unicam.cs.mpgc.rpg138643.giudizio.Esito;
 import java.util.List;
 
 public class Partita {
-    private static final int ORDINI_PER_SERATA= 5;
+    private static final int ORDINI_PER_SERATA = 5;
 
     private final Chef chef;
     private final Carriera carriera;
@@ -36,16 +36,16 @@ public class Partita {
         if (dispensa == null) {
             throw new IllegalArgumentException("La dispensa non può essere null");
         }
-        if (ricette == null) {
-            throw new IllegalArgumentException("Le ricette non possono essere null");
+        if (ricette == null || ricette.isEmpty()) {
+            throw new IllegalArgumentException("Il menu delle ricette non può essere vuoto");
         }
-        if (abituali == null){
+        if (abituali == null) {
             throw new IllegalArgumentException("I clienti abituali non possono essere null");
         }
-        if(generatore == null) {
+        if (generatore == null) {
             throw new IllegalArgumentException("Il generatore non può essere null");
         }
-        if (serateMassime <= 0){
+        if (serateMassime <= 0) {
             throw new IllegalArgumentException("Le serate massime devono essere maggiori di 0");
         }
 
@@ -91,9 +91,23 @@ public class Partita {
         return esito;
     }
 
-    public boolean haVinto() { return carriera.haVinto(chef); }
-    public Chef getChef() { return chef; }
-    public Dispensa getDispensa() { return dispensa; }
-    public int getNumeroSerata() { return numeroSerata; }
-    public int getSerateMassime() { return serateMassime; }
+    public boolean haVinto() {
+        return carriera.haVinto(chef);
+    }
+
+    public Chef getChef() {
+        return chef;
+    }
+
+    public Dispensa getDispensa() {
+        return dispensa;
+    }
+
+    public int getNumeroSerata() {
+        return numeroSerata;
+    }
+
+    public int getSerateMassime() {
+        return serateMassime;
+    }
 }
