@@ -1,17 +1,29 @@
 package it.unicam.cs.mpgc.rpg138643;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import it.unicam.cs.mpgc.rpg138643.model.Partita;
+import it.unicam.cs.mpgc.rpg138643.model.Ricetta;
+import it.unicam.cs.mpgc.rpg138643.model.Ristorante;
+import it.unicam.cs.mpgc.rpg138643.ui.GiocoConsole;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        String nomeChef = leggiNomeChef(scanner);
+        Partita partita = Ristorante.nuovaPartita(nomeChef);
+        new GiocoConsole(partita, scanner).avvia();
+    }
+
+    private static String leggiNomeChef(Scanner scanner) {
+        while (true) {
+            System.out.print("Inserisci il nome dello Chef: ");
+            String nome = scanner.nextLine().strip();
+            if (!nome.isEmpty()) {
+                return nome;
+            }
+            System.out.println("Il nome non può essere vuoto.");
         }
     }
 }

@@ -10,7 +10,6 @@ import java.util.Set;
 public class Ristorante {
     private static final int SERATE_MASSIME = 10;
 
-    // classe di utilità non istanziabile
     private Ristorante() {}
 
     public static Partita nuovaPartita(String nomeChef) {
@@ -24,7 +23,7 @@ public class Ristorante {
         Ingrediente funghiPorcini = new Ingrediente("Funghi Porcini", 8);
         Ingrediente tartufoNero = new Ingrediente("Tartufo Nero", 10);
 
-        Dispensa dispensa = new Dispensa(List.of(pasta, guanciale, uova, pecorino, pomodoro, funghiPorcini, tartufoNero));
+        Dispensa dispensa = new Dispensa(List.of(pasta, guanciale, uova, pecorino, pepe, pomodoro, funghiPorcini, tartufoNero));
 
         Ricetta carbonara = new Ricetta("Carbonara", Set.of(pasta, guanciale, uova, pecorino, pepe), 5);
         Ricetta amatriciana = new Ricetta("Amatriciana", Set.of(pasta, guanciale, pecorino, pomodoro), 4);
@@ -34,7 +33,7 @@ public class Ristorante {
         List<Ricetta> menu = List.of(carbonara, amatriciana, gricia, boscaiola);
         List<Cliente> abituali = List.of(new Abituale(), new Abituale(), new Abituale());
 
-        Chef chef = new Chef("Marco", Grado.SOUS_CHEF);
+        Chef chef = new Chef(nomeChef, Grado.CHEF_DE_PARTIE);
 
         return new Partita(
                 chef,
