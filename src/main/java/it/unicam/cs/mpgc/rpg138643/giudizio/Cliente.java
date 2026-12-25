@@ -7,6 +7,7 @@ import java.util.Map;
 public abstract class Cliente {
     private final Map<CriterioGiudizio, Double> pesi;
     private final double sommaPesi;
+    public abstract String descrizione();
 
     protected Cliente(Map<CriterioGiudizio, Double> pesi) {
         // controllo: null o vuota

@@ -34,4 +34,9 @@ public class Abituale extends Cliente {
             return Math.max(0, votoBase - PENALIZZAZIONE);
         }
     }
+
+    @Override
+    public String descrizione() {
+        return "Cliente Abituale";
+    }
 }

@@ -38,4 +38,11 @@ public enum Grado {
                 .filter(g -> g.livello == livello)
                 .findFirst();
     }
+
+    public boolean isSopra(Grado altro) {
+        if (altro == null) {
+            throw new IllegalArgumentException("Il grado da confrontare non può essere null");
+        }
+        return this.livello > altro.livello;
+    }
 }

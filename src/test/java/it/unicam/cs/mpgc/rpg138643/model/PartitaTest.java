@@ -78,6 +78,7 @@ class PartitaTest {
         serviTutti(serata, Porzione.PICCOLA);
         Esito esito = partita.concludiSerata();
 
+        assertEquals(Grado.SOUS_CHEF, chef.getGrado());
         assertEquals(Esito.MEDIO, esito);
         assertTrue(partita.isFinita());
         assertFalse(partita.haVinto());
