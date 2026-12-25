@@ -16,4 +16,9 @@ public class Critico extends Cliente {
     public Critico () {
         super(PESI);
     }
+
+    @Override
+    public String descrizione() {
+        return "Cliente Gastronomico";
+    }
 }

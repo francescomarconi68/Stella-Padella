@@ -17,4 +17,9 @@ public class Turista extends Cliente {
     public Turista() {
         super(PESI);
     }
+
+    @Override
+    public String descrizione() {
+        return "Turista";
+    }
 }
