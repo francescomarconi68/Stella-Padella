@@ -8,7 +8,7 @@ import java.util.Random;
 import java.util.Set;
 
 public class Ristorante {
-    private static final int SERATE_MASSIME = 10;
+    private static final int SERATE_MASSIME = 5;
 
     private Ristorante() {}
 
@@ -16,11 +16,11 @@ public class Ristorante {
 
         Ingrediente pasta = new Ingrediente("Pasta", 7);
         Ingrediente guanciale = new Ingrediente("Guanciale", 8);
-        Ingrediente uova = new Ingrediente("Uova", 6);
-        Ingrediente pecorino = new Ingrediente("Pecorino", 7);
-        Ingrediente pepe = new Ingrediente("Pepe", 4);
-        Ingrediente pomodoro = new Ingrediente("Pomodoro", 6);
-        Ingrediente funghiPorcini = new Ingrediente("Funghi Porcini", 8);
+        Ingrediente uova = new Ingrediente("Uova", 7);
+        Ingrediente pecorino = new Ingrediente("Pecorino", 8);
+        Ingrediente pepe = new Ingrediente("Pepe", 6);
+        Ingrediente pomodoro = new Ingrediente("Pomodoro", 7);
+        Ingrediente funghiPorcini = new Ingrediente("Funghi Porcini", 9);
         Ingrediente tartufoNero = new Ingrediente("Tartufo Nero", 10);
 
         Dispensa dispensa = new Dispensa(List.of(pasta, guanciale, uova, pecorino, pepe, pomodoro, funghiPorcini, tartufoNero));

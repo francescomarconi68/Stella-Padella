@@ -7,7 +7,7 @@ import it.unicam.cs.mpgc.rpg138643.giudizio.Esito;
 import java.util.List;
 
 public class Partita {
-    private static final int ORDINI_PER_SERATA = 5;
+    private static final int ORDINI_PER_SERATA = 10;
 
     private final Chef chef;
     private final Carriera carriera;
