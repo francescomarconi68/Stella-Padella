@@ -33,13 +33,13 @@ class AbitualeTest {
         double votoSecondo = abituale.giudica(secondoPiatto);
 
 
-        // Primo piatto: (10*3 + 8*2 + 10*2 + 10*2) / 9 = 9.555...
+        // Primo piatto: (10*3 + 8*2 + 10*2 + 10*2) / 9 = 86.0 / 9.0 = 9.555...
         double attesoPrimo = 86.0 / 9.0;
         assertEquals(attesoPrimo, votoPrimo, 0.001);
 
-        // Secondo piatto: (9*3 + 8*2 + 10*2 + 10*2) / 9 = 9.222... - PENALITA = 8.222...
+        // Secondo piatto: Correttezza=5, Qualita=4 -> (5*3 + 4*2 + 10*2 + 10*2) / 9 = 63.0 / 9.0 = 7.0 - 1.0 = 6.0
         double penalita = 1.0;
-        double attesoSecondo = (83.0 / 9.0) - penalita;
+        double attesoSecondo = (63.0 / 9.0) - penalita;
         assertEquals(attesoSecondo, votoSecondo, 0.001);
     }
 
@@ -57,8 +57,8 @@ class AbitualeTest {
 
         double votoOttenuto = abituale.giudica(piattoImperfetto);
 
-        // Solo la media pesata (83/9 = 9.222...), senza penalità
-        double attesoSenzaPenalita = 83.0 / 9.0;
+        // Solo la media pesata: (5*3 + 4*2 + 10*2 + 10*2) / 9 = 63.0 / 9.0 = 7.0, senza penalità
+        double attesoSenzaPenalita = 63.0 / 9.0;
         assertEquals(attesoSenzaPenalita, votoOttenuto, 0.001);
     }
 }

@@ -11,12 +11,13 @@ public class Correttezza implements CriterioGiudizio {
 
     @Override
     public int valuta(Piatto piatto) {
-        Collection<Ingrediente> presenti = piatto.getIngredienti();
 
-        Set<Ingrediente> mancanti = piatto.getRicetta().ingredientiMancanti(presenti);
+        //con un solo ingrediente su 5, il punteggio base scende a 10 × (1 / 5) = 2 invece di 6
+        Collection<Ingrediente> presenti = piatto.getIngredienti();
         Set<Ingrediente> nonPrevisti = piatto.getRicetta().ingredientiNonPrevisti(presenti);
 
-        int punteggio = PUNTEGGIO_MAX - mancanti.size() - nonPrevisti.size();
+        double base = PUNTEGGIO_MAX * piatto.quotaIngredientiCorretti();
+        int punteggio = (int) Math.round(base) - nonPrevisti.size();
 
         return Math.max(PUNTEGGIO_MIN, punteggio);
     }
