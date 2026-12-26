@@ -34,9 +34,6 @@ public final class Ingrediente {
         if (this == obj) return true;
         if (!(obj instanceof Ingrediente other)) return false;
 
-        //if (!(obj instanceof Ingrediente)) return false;
-        //Ingrediente other = (Ingrediente) obj;
-
         return this.nome.equals(other.nome);
     }
 
