@@ -47,17 +47,19 @@ public class RepositoryJson implements RepositoryPartita {
         try {
             String json = Files.readString(percorsoFile);
             DatiSalvataggio dati = gson.fromJson(json, DatiSalvataggio.class);
-            return Optional.ofNullable(dati);
+            if (dati == null) {
+                throw new IllegalStateException("Il salvataggio è danneggiato");
+            }
+            return Optional.of(dati);
         } catch (IOException e) {
             throw new UncheckedIOException("Errore durante la lettura del salvataggio", e);
         } catch (JsonSyntaxException e) {
-            return Optional.empty();
+            throw new IllegalStateException("Il salvataggio è danneggiato", e);
         }
     }
 
-
     @Override
-    public void carica() {
+    public void elimina() {
         try {
             Files.deleteIfExists(percorsoFile);
         } catch (IOException e) {
