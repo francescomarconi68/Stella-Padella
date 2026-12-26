@@ -1,9 +1,6 @@
 package it.unicam.cs.mpgc.rpg138643.giudizio;
 
-import it.unicam.cs.mpgc.rpg138643.model.Ingrediente;
-import it.unicam.cs.mpgc.rpg138643.model.Piatto;
-import it.unicam.cs.mpgc.rpg138643.model.Porzione;
-import it.unicam.cs.mpgc.rpg138643.model.Ricetta;
+import it.unicam.cs.mpgc.rpg138643.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -60,5 +57,29 @@ class AbitualeTest {
         // Solo la media pesata: (5*3 + 4*2 + 10*2 + 10*2) / 9 = 63.0 / 9.0 = 7.0, senza penalità
         double attesoSenzaPenalita = 63.0 / 9.0;
         assertEquals(attesoSenzaPenalita, votoOttenuto, 0.001);
+    }
+
+    @Test
+//    • Correttezza: round(10 * 1/3) = 3 (peso 3)
+//    • Qualità: round(8 / 3.0) = 3 (peso 2)
+//    • Abbondanza (MEDIA): 10 (peso 2)
+//    • TempoAttesa: 10 (peso 2)
+//    • votoBase: (3*3 + 3*2 + 10*2 + 10*2) / 9 = 55 / 9 ≈ 6.11
+//    • Tetto Template Method: siccome quotaIngredientiCorretti() = 1/3 < 0.5, Cliente.giudica taglia 6.11 esattamente a 4.0
+    void limitaVotoAQuattroConMenoDiMetaIngredienti() {
+        Ingrediente pasta = new Ingrediente("Pasta", 8);
+        Ingrediente guanciale = new Ingrediente("Guanciale", 8);
+        Ingrediente pecorino = new Ingrediente("Pecorino", 8);
+        Ricetta gricia = new Ricetta("Gricia", Set.of(pasta, guanciale, pecorino), 5);
+        Chef chef = new Chef("Marco", Grado.SOUS_CHEF);
+
+        // 1 ingrediente su 3 -> quota = 0.333 < 0.5: votoBase sarebbe 55/9 ≈ 6.11, tagliato a 4.0
+        Piatto piattoIncompleto = chef.prepara(gricia, Set.of(guanciale), Porzione.MEDIA);
+
+        Abituale abituale = new Abituale();
+
+        double votoOttenuto = abituale.giudica(piattoIncompleto);
+
+        assertEquals(4.0, votoOttenuto, 0.001);
     }
 }
