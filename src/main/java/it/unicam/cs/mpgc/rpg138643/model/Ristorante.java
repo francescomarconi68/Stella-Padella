@@ -8,7 +8,7 @@ import java.util.Random;
 import java.util.Set;
 
 public class Ristorante {
-    private static final int SERATE_MASSIME = 5;
+    private static final int SERATE_MASSIME = 10;
 
     private Ristorante() {}
 

@@ -52,4 +52,12 @@ public class Piatto {
     public int getTempoImpiegato() {
         return tempoImpiegato;
     }
+
+    public double quotaIngredientiCorretti() {
+        Set<Ingrediente> obbligatori = ricetta.getIngredientiObbligatori();
+
+        int mancanti = ricetta.ingredientiMancanti(ingredienti).size();
+        int presentiCorretti = obbligatori.size() - mancanti;
+        return (double) presentiCorretti / obbligatori.size();
+    }
 }
