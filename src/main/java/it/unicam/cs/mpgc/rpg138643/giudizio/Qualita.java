@@ -8,6 +8,7 @@ import java.util.Set;
 
 public class Qualita implements CriterioGiudizio {
 
+    @Override
     public int valuta(Piatto piatto) {
         Set<Ingrediente> obbligatori = piatto.getRicetta().getIngredientiObbligatori();
 
@@ -20,16 +21,4 @@ public class Qualita implements CriterioGiudizio {
         double media = (double) sommaQualita / obbligatori.size();
         return (int) Math.round(media);
     }
-
-
-//    @Override
-//    public int valuta(Piatto piatto) {
-//        return (int) Math.round(
-//                piatto.getIngredienti()
-//                        .stream()
-//                        .mapToInt(Ingrediente::getQualita)
-//                        .average()
-//                        .orElse(0)
-//        );
-//    }
 }
