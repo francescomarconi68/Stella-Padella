@@ -10,7 +10,11 @@ public class Chef {
     private int stelle;
     private boolean inServizio;
 
-    public Chef(String nome, Grado gradoIniziale) {
+    public Chef(String nome, Grado grado) {
+        this(nome, grado, 0, true);
+    }
+
+    public Chef(String nome, Grado gradoIniziale, int stelle, boolean inServizio) {
 
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("Nome non valido");
@@ -18,11 +22,17 @@ public class Chef {
         if (gradoIniziale == null) {
             throw new IllegalArgumentException("Il grado non può essere null");
         }
+        if (stelle < 0) {
+            throw new IllegalArgumentException("Le stelle non possono essere negative");
+        }
+        if (stelle > 0 && !gradoIniziale.isPiuAlto()) {
+            throw new IllegalArgumentException("Solo un EXECUTIVE_CHEF può avere stelle");
+        }
 
         this.nome = nome;
         this.grado = gradoIniziale;
-        this.stelle = 0;
-        this.inServizio = true;
+        this.stelle = stelle;
+        this.inServizio = inServizio;
     }
 
     private void verificaInServizio() {

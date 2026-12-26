@@ -27,6 +27,21 @@ public class Partita {
                    List<Cliente> abituali,
                    GeneratoreOrdini generatore,
                    int serateMassime) {
+        this(chef, carriera, dispensa, ricette, abituali, generatore, serateMassime, 0);
+    }
+
+    public Partita(Chef chef,
+                   Carriera carriera,
+                   Dispensa dispensa,
+                   List<Ricetta> ricette,
+                   List<Cliente> abituali,
+                   GeneratoreOrdini generatore,
+                   int serateMassime,
+                   int numeroSerataIniziale) {
+
+        if (numeroSerataIniziale < 0 || numeroSerataIniziale > serateMassime) {
+            throw new IllegalArgumentException("Il numero di serata iniziale deve essere tra 0 e " + serateMassime);
+        }
         if (chef == null) {
             throw new IllegalArgumentException("Lo chef non può essere null");
         }
@@ -48,7 +63,6 @@ public class Partita {
         if (serateMassime <= 0) {
             throw new IllegalArgumentException("Le serate massime devono essere maggiori di 0");
         }
-
         this.chef = chef;
         this.carriera = carriera;
         this.dispensa = dispensa;
@@ -56,8 +70,12 @@ public class Partita {
         this.abituali = List.copyOf(abituali);
         this.generatore = generatore;
         this.serateMassime = serateMassime;
-        this.numeroSerata = 0;
+        this.numeroSerata = numeroSerataIniziale;
         this.serataCorrente = null;
+    }
+
+    public List<Cliente> getAbituali() {
+        return abituali;
     }
 
     public boolean isFinita() {

@@ -16,10 +16,32 @@ public class Abituale extends Cliente {
             new Abbondanza(Porzione.MEDIA), 2.0,
             new TempoAttesa(), 2.0
     );
-    private final Map<String, Double> storicoVoti = new HashMap<>();
+    private final Map<String, Double> storicoVoti;
 
-    public Abituale () {
+    public Abituale() {
+        this(Map.of());
+    }
+
+    public Abituale (Map<String, Double> storicoIniziale) {
         super(PESI);
+
+        if (storicoIniziale == null) {
+            throw new IllegalArgumentException("Lo storico iniziale non può essere null");
+        }
+
+        boolean votiValidi = storicoIniziale.entrySet().stream()
+                .allMatch(e -> e.getKey() != null && !e.getKey().isBlank()
+                        && e.getValue() != null && e.getValue() >= CriterioGiudizio.PUNTEGGIO_MIN && e.getValue() <= CriterioGiudizio.PUNTEGGIO_MAX);
+        if (!votiValidi) {
+            throw new IllegalArgumentException("Lo storico iniziale contiene voti non validi");
+        }
+
+        this.storicoVoti = new HashMap<>(storicoIniziale);
+
+    }
+
+    public Map<String, Double> getStoricoVoti(){
+        return Map.copyOf(storicoVoti);
     }
 
     @Override
