@@ -20,7 +20,7 @@ public class GeneratoreOrdiniCasuale implements GeneratoreOrdini {
     }
 
     @Override
-    public List<Ordine> genera(int numeroOrdini, List<Ricetta> ricette, List<Cliente> abituali) {
+    public List<Ordine> genera(int numeroOrdini, List<Ricetta> ricette, List<? extends Cliente> abituali) {
         if (numeroOrdini <= 0) {
             throw new IllegalArgumentException("Il numero ordini deve essere maggiore di 0");
         }
@@ -35,10 +35,10 @@ public class GeneratoreOrdiniCasuale implements GeneratoreOrdini {
             ordini.add(new Ordine(clienteScelto, ricettaScelta));
         }
 
-        return ordini;
+           return ordini;
     }
 
-    private Cliente creaOPescaCliente(List<Cliente> abituali) {
+    private Cliente creaOPescaCliente(List<? extends Cliente> abituali) {
         if (abituali != null && !abituali.isEmpty() && random.nextDouble() < PROBABILITA_ABITUALE) {
             return abituali.get(random.nextInt(abituali.size()));
         }

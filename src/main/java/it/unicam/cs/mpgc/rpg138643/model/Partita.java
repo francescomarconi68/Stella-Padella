@@ -13,7 +13,7 @@ public class Partita {
     private final Carriera carriera;
     private final Dispensa dispensa;
     private final List<Ricetta> ricette;
-    private final List<Cliente> abituali;
+    private final List<Abituale> abituali;
     private final GeneratoreOrdini generatore;
     private final int serateMassime;
 
@@ -24,7 +24,7 @@ public class Partita {
                    Carriera carriera,
                    Dispensa dispensa,
                    List<Ricetta> ricette,
-                   List<Cliente> abituali,
+                   List<Abituale> abituali,
                    GeneratoreOrdini generatore,
                    int serateMassime) {
         this(chef, carriera, dispensa, ricette, abituali, generatore, serateMassime, 0);
@@ -34,14 +34,11 @@ public class Partita {
                    Carriera carriera,
                    Dispensa dispensa,
                    List<Ricetta> ricette,
-                   List<Cliente> abituali,
+                   List<Abituale> abituali,
                    GeneratoreOrdini generatore,
                    int serateMassime,
                    int numeroSerataIniziale) {
 
-        if (numeroSerataIniziale < 0 || numeroSerataIniziale > serateMassime) {
-            throw new IllegalArgumentException("Il numero di serata iniziale deve essere tra 0 e " + serateMassime);
-        }
         if (chef == null) {
             throw new IllegalArgumentException("Lo chef non può essere null");
         }
@@ -63,6 +60,10 @@ public class Partita {
         if (serateMassime <= 0) {
             throw new IllegalArgumentException("Le serate massime devono essere maggiori di 0");
         }
+        if (numeroSerataIniziale < 0 || numeroSerataIniziale > serateMassime) {
+            throw new IllegalArgumentException("Il numero di serata iniziale deve essere tra 0 e " + serateMassime);
+        }
+
         this.chef = chef;
         this.carriera = carriera;
         this.dispensa = dispensa;
@@ -74,7 +75,7 @@ public class Partita {
         this.serataCorrente = null;
     }
 
-    public List<Cliente> getAbituali() {
+    public List<Abituale> getAbituali() {
         return abituali;
     }
 
@@ -109,6 +110,10 @@ public class Partita {
         return esito;
     }
 
+    public int getSerateMassime() {
+        return serateMassime;
+    }
+
     public boolean haVinto() {
         return carriera.haVinto(chef);
     }
@@ -123,9 +128,5 @@ public class Partita {
 
     public int getNumeroSerata() {
         return numeroSerata;
-    }
-
-    public int getSerateMassime() {
-        return serateMassime;
     }
 }

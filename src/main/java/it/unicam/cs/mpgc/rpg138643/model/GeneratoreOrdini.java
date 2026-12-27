@@ -6,5 +6,5 @@ import java.util.List;
 
 @FunctionalInterface
 public interface GeneratoreOrdini {
-   List<Ordine> genera(int numeroOrdini, List<Ricetta> ricette, List<Cliente> abituali);
+   List<Ordine> genera(int numeroOrdini, List<Ricetta> ricette, List<? extends Cliente> abituali);
 }

@@ -26,7 +26,7 @@ public class Chef {
             throw new IllegalArgumentException("Le stelle non possono essere negative");
         }
         if (stelle > 0 && !gradoIniziale.isPiuAlto()) {
-            throw new IllegalArgumentException("Solo un EXECUTIVE_CHEF può avere stelle");
+            throw new IllegalArgumentException("Solo lo chef al grado più alto può avere le stelle");
         }
 
         this.nome = nome;
