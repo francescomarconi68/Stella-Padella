@@ -2,6 +2,9 @@ package it.unicam.cs.mpgc.rpg138643.ui;
 
 import it.unicam.cs.mpgc.rpg138643.giudizio.Esito;
 import it.unicam.cs.mpgc.rpg138643.model.*;
+import it.unicam.cs.mpgc.rpg138643.persistenza.ConvertitorePartita;
+import it.unicam.cs.mpgc.rpg138643.persistenza.DatiSalvataggio;
+import it.unicam.cs.mpgc.rpg138643.persistenza.RepositoryPartita;
 
 import java.util.HashSet;
 import java.util.Optional;
@@ -12,27 +15,60 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class GiocoConsole {
-    private final Partita partita;
+    //private final Partita partita;
     private final Scanner scanner;
+    private final RepositoryPartita repository;
 
-    public GiocoConsole(Partita partita, Scanner scanner) {
-        this.partita = partita;
+    public GiocoConsole(Scanner scanner, RepositoryPartita repository) {
+
+        if (scanner == null || repository == null) {
+            throw new IllegalArgumentException("Scanner e repository non possono essere null");
+        }
         this.scanner = scanner;
+        this.repository = repository;
     }
 
     public void avvia() {
+        Partita partita = preparaPartita();
         Chef chef = partita.getChef();
+
+
         System.out.println("=== BENVENUTO IN CUCINA, CHEF " + chef.getNome().strip().toUpperCase() + "! ===");
-        System.out.println("Obiettivo: raggiungere le 3 stelle Michelin entro " + partita.getSerateMassime() + " serate.\n");
+        System.out.println("Obiettivo: raggiungere le " + Carriera.STELLE_VITTORIA + " stelle Michelin entro " + partita.getSerateMassime() + " serate.\n");
 
         while (!partita.isFinita()) {
-            giocaSerata();
+            giocaSerata(partita);
         }
 
-        stampaEsitoFinale();
+        stampaEsitoFinale(partita);
     }
 
-    private void giocaSerata() {
+    private Partita preparaPartita() {
+        try {
+            Optional<DatiSalvataggio> salvataggio = repository.carica();
+            if (salvataggio.isPresent()) {
+                Partita caricata = ConvertitorePartita.ripristinaPartita(salvataggio.get());
+                if (!caricata.isFinita()) {
+                    System.out.printf("Trovato salvataggio: Chef %s (Grado: %s, Stelle: %d, Serata %d/%d).%n",
+                            caricata.getChef().getNome(),
+                            caricata.getChef().getGrado(),
+                            caricata.getChef().getStelle(),
+                            caricata.getNumeroSerata(),
+                            caricata.getSerateMassime());
+                    if (chiediConferma("Vuoi continuare la partita salvata? (S/N): ")) {
+                        return caricata;
+                    }
+                }
+            }
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            System.out.println("ATTENZIONE: Il salvataggio esistente è danneggiato o non valido (" + e.getMessage() + ").");
+            System.out.println("Verrà avviata una nuova partita.");
+        }
+
+        return Ristorante.nuovaPartita(leggiNomeChef());
+    }
+
+    private void giocaSerata(Partita partita) {
         Chef chef = partita.getChef();
         Serata serata = partita.nuovaSerata();
 
@@ -48,7 +84,7 @@ public class GiocoConsole {
             Ordine ordine = serata.ordineCorrente();
             System.out.println("\nCliente: " + ordine.cliente().descrizione() + " | Ordina: " + ordine.ricetta().getNome());
 
-            Set<Ingrediente> scelti = leggiIngredienti();
+            Set<Ingrediente> scelti = leggiIngredienti(partita);
             Porzione porzione = leggiPorzione();
 
             double voto = serata.servi(scelti, porzione);
@@ -61,10 +97,17 @@ public class GiocoConsole {
 
         Esito esito = partita.concludiSerata();
 
-        stampaResocontoSerata(esito, gradoPrima, stellePrima);
+        if (partita.isFinita()) {
+            repository.elimina();
+        } else {
+            repository.salva(ConvertitorePartita.esporta(partita));
+            System.out.println("[Partita salvata automaticamente]");
+        }
+
+        stampaResocontoSerata(partita, esito, gradoPrima, stellePrima);
     }
 
-    private void stampaResocontoSerata(Esito esito, Grado gradoPrima, int stellePrima) {
+    private void stampaResocontoSerata(Partita partita, Esito esito, Grado gradoPrima, int stellePrima) {
         Chef chef = partita.getChef();
         System.out.println("\n*** ESITO SERATA: " + esito + " ***");
 
@@ -84,7 +127,7 @@ public class GiocoConsole {
         }
     }
 
-    private Set<Ingrediente> leggiIngredienti() {
+    private Set<Ingrediente> leggiIngredienti(Partita partita) {
         Dispensa dispensa = partita.getDispensa();
         String elencoNomi = dispensa.elenco().stream()
                 .map(i -> i.getNome() + " (Q: " + i.getQualita() + ")")
@@ -96,19 +139,28 @@ public class GiocoConsole {
             String riga = scanner.nextLine();
             String[] parti = riga.split(",");
             Set<Ingrediente> scelti = new HashSet<>();
+            boolean erroreTrovato = false;
 
             for (String p : parti) {
-                Optional<Ingrediente> ing = dispensa.cerca(p);
+                String pulito = p.strip();
+                if (pulito.isEmpty()) {
+                    continue;
+                }
+                Optional<Ingrediente> ing = dispensa.cerca(pulito);
                 if (ing.isPresent()) {
                     scelti.add(ing.get());
-                } else if (!p.isBlank()) {
-                    System.out.println("  (Attenzione: '" + p.strip() + "' non è in dispensa, ignorato)");
+                } else {
+                    System.out.println("Ingrediente '" + pulito + "' non trovato in dispensa. Riprova.");
+                    erroreTrovato = true;
+                    break;
                 }
             }
-            if (scelti.isEmpty()) {
-                System.out.println("Devi scegliere almeno un ingrediente valido.");
-            } else {
+
+            if (!erroreTrovato && !scelti.isEmpty()) {
                 return scelti;
+            }
+            if (!erroreTrovato) {
+                System.out.println("Devi scegliere almeno un ingrediente valido.");
             }
         }
     }
@@ -133,14 +185,39 @@ public class GiocoConsole {
         }
     }
 
-    private void stampaEsitoFinale() {
+    private boolean chiediConferma(String domanda){
+        while (true) {
+            System.out.print(domanda);
+            String risposta = scanner.nextLine().strip().toUpperCase();
+            if (risposta.equals("S")) {
+                return true;
+            }
+            if (risposta.equals("N")) {
+                return false;
+            }
+            System.out.println("Risposta non valida. Inserisci S oppure N.");
+        }
+    }
+
+    private String leggiNomeChef() {
+        while (true) {
+            System.out.print("Inserisci il nome dello Chef: ");
+            String nome = scanner.nextLine().strip();
+            if (!nome.isEmpty()) {
+                return nome;
+            }
+            System.out.println("Il nome non può essere vuoto.");
+        }
+    }
+
+    private void stampaEsitoFinale(Partita partita) {
         System.out.println("\n==================================================");
         if (partita.haVinto()) {
             System.out.println("HAI VINTO! Adesso hai 3 stelle Michelin.");
         } else if (!partita.getChef().isInServizio()) {
             System.out.println("E' FINITA: Sei stato licenziato!");
         } else {
-            System.out.println("TEMPO SCADUTO: Serate terminate senza raggiungere le 3 stelle.");
+            System.out.println("TEMPO SCADUTO: Serate terminate senza raggiungere le " + Carriera.STELLE_VITTORIA + " stelle.");
         }
         System.out.println("==================================================");
     }
