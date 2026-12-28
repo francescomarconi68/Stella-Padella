@@ -4,6 +4,7 @@ import it.unicam.cs.mpgc.rpg138643.model.Grado;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -95,5 +96,14 @@ class RepositoryJsonTest {
         assertEquals(1, dati.storicoAbituali().size());
         assertEquals(1, dati.storicoAbituali().get(0).size());
         assertThrows(UnsupportedOperationException.class, () -> dati.storicoAbituali().get(0).put("Test", 5.0));
+    }
+
+    @Test
+    void jsonValidoMaIncompletoVieneSegnalato() throws IOException {
+        Path file = tempDir.resolve("partita.json");
+        Files.writeString(file, "{\"nomeChef\": \"Marco\"}");
+        RepositoryPartita repository = new RepositoryJson(file);
+
+        assertThrows(IllegalStateException.class, repository::carica);
     }
 }

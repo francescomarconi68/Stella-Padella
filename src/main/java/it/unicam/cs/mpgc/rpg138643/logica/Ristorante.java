@@ -1,11 +1,9 @@
-package it.unicam.cs.mpgc.rpg138643.model;
+package it.unicam.cs.mpgc.rpg138643.logica;
 
 import it.unicam.cs.mpgc.rpg138643.giudizio.Abituale;
-import it.unicam.cs.mpgc.rpg138643.giudizio.Cliente;
-import it.unicam.cs.mpgc.rpg138643.persistenza.DatiSalvataggio;
+import it.unicam.cs.mpgc.rpg138643.model.*;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 

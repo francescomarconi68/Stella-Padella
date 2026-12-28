@@ -1,4 +1,4 @@
-package it.unicam.cs.mpgc.rpg138643.giudizio;
+package it.unicam.cs.mpgc.rpg138643.logica;
 
 import java.util.Arrays;
 

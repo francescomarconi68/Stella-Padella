@@ -37,7 +37,6 @@ public class Abituale extends Cliente {
         }
 
         this.storicoVoti = new HashMap<>(storicoIniziale);
-
     }
 
     public Map<String, Double> getStoricoVoti(){

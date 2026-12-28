@@ -1,7 +1,5 @@
 package it.unicam.cs.mpgc.rpg138643.model;
 
-import it.unicam.cs.mpgc.rpg138643.utils.Nomi;
-
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;

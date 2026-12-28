@@ -11,6 +11,7 @@ public abstract class Cliente {
     private static final double VOTO_MAX_PIATTO_SBAGLIATO = 4.0;
     private final Map<CriterioGiudizio, Double> pesi;
     private final double sommaPesi;
+
     public abstract String descrizione();
 
     protected Cliente(Map<CriterioGiudizio, Double> pesi) {

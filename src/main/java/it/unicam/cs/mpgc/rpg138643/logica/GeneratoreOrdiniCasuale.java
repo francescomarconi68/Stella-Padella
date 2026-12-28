@@ -1,8 +1,9 @@
-package it.unicam.cs.mpgc.rpg138643.model;
+package it.unicam.cs.mpgc.rpg138643.logica;
 
 import it.unicam.cs.mpgc.rpg138643.giudizio.Cliente;
 import it.unicam.cs.mpgc.rpg138643.giudizio.Critico;
 import it.unicam.cs.mpgc.rpg138643.giudizio.Turista;
+import it.unicam.cs.mpgc.rpg138643.model.Ricetta;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +36,7 @@ public class GeneratoreOrdiniCasuale implements GeneratoreOrdini {
             ordini.add(new Ordine(clienteScelto, ricettaScelta));
         }
 
-           return ordini;
+        return ordini;
     }
 
     private Cliente creaOPescaCliente(List<? extends Cliente> abituali) {

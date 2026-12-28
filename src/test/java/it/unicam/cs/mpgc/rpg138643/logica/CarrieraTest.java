@@ -1,11 +1,9 @@
-package it.unicam.cs.mpgc.rpg138643.model;
+package it.unicam.cs.mpgc.rpg138643.logica;
 
-import it.unicam.cs.mpgc.rpg138643.giudizio.Abituale;
-import it.unicam.cs.mpgc.rpg138643.giudizio.Esito;
+import it.unicam.cs.mpgc.rpg138643.model.Chef;
+import it.unicam.cs.mpgc.rpg138643.model.Grado;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 

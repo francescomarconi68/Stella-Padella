@@ -1,6 +1,9 @@
-package it.unicam.cs.mpgc.rpg138643.model;
+package it.unicam.cs.mpgc.rpg138643.logica;
 
-import it.unicam.cs.mpgc.rpg138643.giudizio.Esito;
+import it.unicam.cs.mpgc.rpg138643.model.Chef;
+import it.unicam.cs.mpgc.rpg138643.model.Ingrediente;
+import it.unicam.cs.mpgc.rpg138643.model.Piatto;
+import it.unicam.cs.mpgc.rpg138643.model.Porzione;
 
 import java.util.ArrayList;
 import java.util.List;

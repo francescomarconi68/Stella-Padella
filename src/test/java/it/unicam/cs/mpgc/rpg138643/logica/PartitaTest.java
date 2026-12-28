@@ -1,11 +1,10 @@
-package it.unicam.cs.mpgc.rpg138643.model;
+package it.unicam.cs.mpgc.rpg138643.logica;
 
-import it.unicam.cs.mpgc.rpg138643.giudizio.Esito;
 import it.unicam.cs.mpgc.rpg138643.giudizio.Turista;
+import it.unicam.cs.mpgc.rpg138643.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;

@@ -2,8 +2,8 @@ package it.unicam.cs.mpgc.rpg138643.persistenza;
 
 import it.unicam.cs.mpgc.rpg138643.giudizio.Abituale;
 import it.unicam.cs.mpgc.rpg138643.model.Chef;
-import it.unicam.cs.mpgc.rpg138643.model.Partita;
-import it.unicam.cs.mpgc.rpg138643.model.Ristorante;
+import it.unicam.cs.mpgc.rpg138643.logica.Partita;
+import it.unicam.cs.mpgc.rpg138643.logica.Ristorante;
 
 import java.util.List;
 import java.util.Map;

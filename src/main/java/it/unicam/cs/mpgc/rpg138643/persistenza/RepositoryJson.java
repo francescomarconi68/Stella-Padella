@@ -2,6 +2,7 @@ package it.unicam.cs.mpgc.rpg138643.persistenza;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonSyntaxException;
 
 import java.io.IOException;
@@ -44,18 +45,24 @@ public class RepositoryJson implements RepositoryPartita {
        if (!Files.exists(percorsoFile)){
            return Optional.empty();
        }
+        String json;
         try {
-            String json = Files.readString(percorsoFile);
-            DatiSalvataggio dati = gson.fromJson(json, DatiSalvataggio.class);
-            if (dati == null) {
-                throw new IllegalStateException("Il salvataggio è danneggiato");
-            }
-            return Optional.of(dati);
+            json = Files.readString(percorsoFile);
         } catch (IOException e) {
             throw new UncheckedIOException("Errore durante la lettura del salvataggio", e);
-        } catch (JsonSyntaxException e) {
+        }
+
+        DatiSalvataggio dati;
+        try {
+            dati = gson.fromJson(json, DatiSalvataggio.class);
+        } catch (RuntimeException e) { // JSON malformato o dati non validi per il record
             throw new IllegalStateException("Il salvataggio è danneggiato", e);
         }
+
+        if (dati == null) { // file vuoto
+            throw new IllegalStateException("Il salvataggio è danneggiato");
+        }
+        return Optional.of(dati);
     }
 
     @Override

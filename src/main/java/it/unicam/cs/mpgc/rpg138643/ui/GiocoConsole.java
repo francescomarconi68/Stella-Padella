@@ -1,6 +1,6 @@
 package it.unicam.cs.mpgc.rpg138643.ui;
 
-import it.unicam.cs.mpgc.rpg138643.giudizio.Esito;
+import it.unicam.cs.mpgc.rpg138643.logica.*;
 import it.unicam.cs.mpgc.rpg138643.model.*;
 import it.unicam.cs.mpgc.rpg138643.persistenza.ConvertitorePartita;
 import it.unicam.cs.mpgc.rpg138643.persistenza.DatiSalvataggio;
@@ -10,9 +10,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Scanner;
 import java.util.Set;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public class GiocoConsole {
     //private final Partita partita;
@@ -61,7 +59,7 @@ public class GiocoConsole {
                 }
             }
         } catch (IllegalStateException | IllegalArgumentException e) {
-            System.out.println("ATTENZIONE: Il salvataggio esistente è danneggiato o non valido (" + e.getMessage() + ").");
+            System.out.println("ATTENZIONE: Il salvataggio è danneggiato (" + e.getMessage() + ").");
             System.out.println("Verrà avviata una nuova partita.");
         }
 

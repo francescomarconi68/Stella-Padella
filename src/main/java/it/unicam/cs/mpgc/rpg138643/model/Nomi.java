@@ -1,4 +1,4 @@
-package it.unicam.cs.mpgc.rpg138643.utils;
+package it.unicam.cs.mpgc.rpg138643.model;
 
 public final class Nomi {
     private Nomi() { }   // nessuno può creare oggetti Nomi

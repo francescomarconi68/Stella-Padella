@@ -12,7 +12,6 @@ public class Correttezza implements CriterioGiudizio {
     @Override
     public int valuta(Piatto piatto) {
 
-        //con un solo ingrediente su 5, il punteggio base scende a 10 × (1 / 5) = 2 invece di 6
         Collection<Ingrediente> presenti = piatto.getIngredienti();
         Set<Ingrediente> nonPrevisti = piatto.getRicetta().ingredientiNonPrevisti(presenti);
 

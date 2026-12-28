@@ -1,8 +1,9 @@
-package it.unicam.cs.mpgc.rpg138643.model;
+package it.unicam.cs.mpgc.rpg138643.logica;
 
 import it.unicam.cs.mpgc.rpg138643.giudizio.Abituale;
-import it.unicam.cs.mpgc.rpg138643.giudizio.Cliente;
-import it.unicam.cs.mpgc.rpg138643.giudizio.Esito;
+import it.unicam.cs.mpgc.rpg138643.model.Chef;
+import it.unicam.cs.mpgc.rpg138643.model.Dispensa;
+import it.unicam.cs.mpgc.rpg138643.model.Ricetta;
 
 import java.util.List;
 

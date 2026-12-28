@@ -1,13 +1,11 @@
 package it.unicam.cs.mpgc.rpg138643.model;
 
-import it.unicam.cs.mpgc.rpg138643.utils.Nomi;
-
 import java.util.Objects;
 
 public final class Ingrediente {
     private final String nome;
     private final int qualita;
-    private static final int QUALITA_MIN = 1; // valori che possono essere da 1 a 10
+    private static final int QUALITA_MIN = 1;
     private static final int QUALITA_MAX = 10;
 
     public Ingrediente(String nome, int qualita) {

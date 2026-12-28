@@ -8,8 +8,8 @@ public interface CriterioGiudizio {
      **/
 
     // attributi nell'interfaccia sono sempre static final by default
-   int PUNTEGGIO_MAX = 10;
-   int PUNTEGGIO_MIN = 0;
+    int PUNTEGGIO_MIN = 0;
+    int PUNTEGGIO_MAX = 10;
 
    int valuta(Piatto piatto);
 }

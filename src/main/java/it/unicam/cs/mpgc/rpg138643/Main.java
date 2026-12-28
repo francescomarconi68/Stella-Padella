@@ -1,8 +1,5 @@
 package it.unicam.cs.mpgc.rpg138643;
 
-import it.unicam.cs.mpgc.rpg138643.model.Partita;
-import it.unicam.cs.mpgc.rpg138643.model.Ricetta;
-import it.unicam.cs.mpgc.rpg138643.model.Ristorante;
 import it.unicam.cs.mpgc.rpg138643.persistenza.RepositoryJson;
 import it.unicam.cs.mpgc.rpg138643.persistenza.RepositoryPartita;
 import it.unicam.cs.mpgc.rpg138643.ui.GiocoConsole;

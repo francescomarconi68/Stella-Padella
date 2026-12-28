@@ -1,6 +1,6 @@
-package it.unicam.cs.mpgc.rpg138643.model;
+package it.unicam.cs.mpgc.rpg138643.logica;
 
-import it.unicam.cs.mpgc.rpg138643.giudizio.Esito;
+import it.unicam.cs.mpgc.rpg138643.model.Chef;
 
 import java.util.Objects;
 
