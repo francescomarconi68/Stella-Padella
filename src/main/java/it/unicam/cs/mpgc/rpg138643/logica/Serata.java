@@ -43,6 +43,12 @@ public class Serata {
        return ordini.get(indiceCorrente);
     }
 
+    /**
+     * Serve il piatto preparato per l'ordine corrente, registra il voto del cliente
+     * e avanza al cliente successivo.
+     * @return il voto assegnato dal cliente dell'ordine corrente
+     * @throws IllegalStateException se tutti gli ordini della serata sono già stati serviti
+     */
     public double servi(Set<Ingrediente> scelti, Porzione porzione) {
         if (isFinita()) {
             throw new IllegalStateException("Non si può servire. La serata è già terminata");

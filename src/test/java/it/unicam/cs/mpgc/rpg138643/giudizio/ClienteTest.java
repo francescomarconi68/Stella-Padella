@@ -4,14 +4,16 @@ import it.unicam.cs.mpgc.rpg138643.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ClienteTest {
 
     @Test
-    void carbonaraConSolaPastaRiceveMenoDiCinqueDaTuttiIClienti() {
+    void carbonaraConSolaPastaNonSuperaQuattroPerNessunCliente() {
         Ingrediente pasta = new Ingrediente("Pasta", 7);
         Ingrediente guanciale = new Ingrediente("Guanciale", 8);
         Ingrediente uova = new Ingrediente("Uova", 6);
@@ -28,8 +30,30 @@ class ClienteTest {
 
         for (Cliente cliente : clienti) {
             double voto = cliente.giudica(solaPasta);
-            assertTrue(voto < 5.0,
-                    () -> cliente.descrizione() + " ha dato " + voto + " (atteso < 5.0)");
+            assertTrue(voto <= 4.0,
+                    () -> cliente.descrizione() + " ha dato " + voto + " (atteso <= 4.0)");
         }
     }
+
+    @Test
+    void sottoclasseCheRestituisceVotoFuoriScalaVieneLimitataTraZeroEDieci() {
+        Ingrediente pasta = new Ingrediente("Pasta", 8);
+        Ricetta ricetta = new Ricetta("Pasta", Set.of(pasta), 5);
+        Piatto piatto = new Piatto(ricetta, Set.of(pasta), Porzione.MEDIA, 5);
+
+        Cliente clienteEstremo = new Cliente(Map.of(new Correttezza(), 1.0)) {
+            @Override
+            public String descrizione() {
+                return "Cliente estremo";
+            }
+
+            @Override
+            protected double correggi(Piatto p, double votoBase) {
+                return 15.0;
+            }
+        };
+
+        assertEquals(10.0, clienteEstremo.giudica(piatto), 0.001);
+    }
+
 }

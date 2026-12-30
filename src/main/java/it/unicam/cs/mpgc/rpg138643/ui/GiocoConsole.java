@@ -2,9 +2,7 @@ package it.unicam.cs.mpgc.rpg138643.ui;
 
 import it.unicam.cs.mpgc.rpg138643.logica.*;
 import it.unicam.cs.mpgc.rpg138643.model.*;
-import it.unicam.cs.mpgc.rpg138643.persistenza.ConvertitorePartita;
-import it.unicam.cs.mpgc.rpg138643.persistenza.DatiSalvataggio;
-import it.unicam.cs.mpgc.rpg138643.persistenza.RepositoryPartita;
+import it.unicam.cs.mpgc.rpg138643.persistenza.SessioneDiGioco;
 
 import java.util.HashSet;
 import java.util.Optional;
@@ -13,23 +11,22 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class GiocoConsole {
-    //private final Partita partita;
+    private final SessioneDiGioco sessione;
     private final Scanner scanner;
-    private final RepositoryPartita repository;
 
-    public GiocoConsole(Scanner scanner, RepositoryPartita repository) {
+    public GiocoConsole(SessioneDiGioco sessione) {
 
-        if (scanner == null || repository == null) {
-            throw new IllegalArgumentException("Scanner e repository non possono essere null");
+        if (sessione == null) {
+            throw new IllegalArgumentException("La sessione non può essere null");
         }
-        this.scanner = scanner;
-        this.repository = repository;
+        this.sessione = sessione;
+        this.scanner = new Scanner(System.in);
     }
 
     public void avvia() {
+        System.out.println("=== STELLA O PADELLA ===");
         Partita partita = preparaPartita();
         Chef chef = partita.getChef();
-
 
         System.out.println("=== BENVENUTO IN CUCINA, CHEF " + chef.getNome().strip().toUpperCase() + "! ===");
         System.out.println("Obiettivo: raggiungere le " + Carriera.STELLE_VITTORIA + " stelle Michelin entro " + partita.getSerateMassime() + " serate.\n");
@@ -43,27 +40,25 @@ public class GiocoConsole {
 
     private Partita preparaPartita() {
         try {
-            Optional<DatiSalvataggio> salvataggio = repository.carica();
-            if (salvataggio.isPresent()) {
-                Partita caricata = ConvertitorePartita.ripristinaPartita(salvataggio.get());
-                if (!caricata.isFinita()) {
-                    System.out.printf("Trovato salvataggio: Chef %s (Grado: %s, Stelle: %d, Serata %d/%d).%n",
-                            caricata.getChef().getNome(),
-                            caricata.getChef().getGrado(),
-                            caricata.getChef().getStelle(),
-                            caricata.getNumeroSerata(),
-                            caricata.getSerateMassime());
+            Optional<Partita> salvata = sessione.caricaPartitaInCorso();
+            if (salvata.isPresent()) {
+                Partita caricata = salvata.get();
+                System.out.printf("Trovato salvataggio: Chef %s (Grado: %s, Stelle: %d, Serata %d/%d).%n",
+                        caricata.getChef().getNome(),
+                        caricata.getChef().getGrado(),
+                        caricata.getChef().getStelle(),
+                        caricata.getNumeroSerata(),
+                        caricata.getSerateMassime());
                     if (chiediConferma("Vuoi continuare la partita salvata? (S/N): ")) {
-                        return caricata;
+                        return sessione.riprendi(caricata);
                     }
-                }
             }
         } catch (IllegalStateException | IllegalArgumentException e) {
             System.out.println("ATTENZIONE: Il salvataggio è danneggiato (" + e.getMessage() + ").");
             System.out.println("Verrà avviata una nuova partita.");
         }
 
-        return Ristorante.nuovaPartita(leggiNomeChef());
+        return sessione.nuovaPartita(leggiNomeChef());
     }
 
     private void giocaSerata(Partita partita) {
@@ -93,12 +88,9 @@ public class GiocoConsole {
         Grado gradoPrima = chef.getGrado();
         int stellePrima = chef.getStelle();
 
-        Esito esito = partita.concludiSerata();
+        Esito esito = sessione.concludiSerata();
 
-        if (partita.isFinita()) {
-            repository.elimina();
-        } else {
-            repository.salva(ConvertitorePartita.esporta(partita));
+        if (!partita.isFinita()) {
             System.out.println("[Partita salvata automaticamente]");
         }
 

@@ -35,7 +35,13 @@ public abstract class Cliente {
                 .sum();
     }
 
-    //final perche nessuna sottoclasse puo rompere l'algoritmo principale
+    /**
+     * Valuta un singolo aspetto del piatto applicando la media pesata dei criteri, l'eventuale correzione
+     * della sottoclasse e garantendo che il voto finale resti nell'intervallo [0, 10]
+     * (e non superi 4.0 se manca più della metà degli ingredienti obbligatori).
+     * @param piatto il piatto da valutare, non null
+     * @return un punteggio tra 0 e 10
+     */
     public final double giudica(Piatto piatto) {
 
         double numeratore = pesi.entrySet()
@@ -45,13 +51,14 @@ public abstract class Cliente {
 
         // i pesi non cambiano quindi la loro somma si calcola solo una volta, il giudizio invece cambia ad ogni piatto
         double votoBase = numeratore / sommaPesi;
-        double votoFinale = correggi(piatto, votoBase);
+        double votoCorretto = correggi(piatto, votoBase);
+        double votoLimitato = Math.max(CriterioGiudizio.PUNTEGGIO_MIN, Math.min(CriterioGiudizio.PUNTEGGIO_MAX, votoCorretto));
 
         // Regola invariante: sotto metà ingredienti obbligatori, voto <= 4.0
         if (piatto.quotaIngredientiCorretti() < SOGLIA_INGREDIENTI_MINIMA) {
-            return Math.min(votoFinale, VOTO_MAX_PIATTO_SBAGLIATO);
+            return Math.min(votoLimitato, VOTO_MAX_PIATTO_SBAGLIATO);
         }
-        return votoFinale;
+        return votoLimitato;
     }
 
     protected double correggi(Piatto piatto, double votoBase) {

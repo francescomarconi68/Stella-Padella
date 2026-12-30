@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-public class Ristorante {
+public final class Ristorante {
     private static final int SERATE_MASSIME = 10;
 
     private Ristorante() {}

@@ -2,6 +2,7 @@ package it.unicam.cs.mpgc.rpg138643;
 
 import it.unicam.cs.mpgc.rpg138643.persistenza.RepositoryJson;
 import it.unicam.cs.mpgc.rpg138643.persistenza.RepositoryPartita;
+import it.unicam.cs.mpgc.rpg138643.persistenza.SessioneDiGioco;
 import it.unicam.cs.mpgc.rpg138643.ui.GiocoConsole;
 
 import java.nio.file.Path;
@@ -15,6 +16,7 @@ public class Main {
         );
 
         RepositoryPartita repository = new RepositoryJson(percorsoSalvataggio);
-        new GiocoConsole(new Scanner(System.in), repository).avvia();
+        SessioneDiGioco sessione = new SessioneDiGioco(repository);
+        new GiocoConsole(sessione).avvia();
     }
 }
