@@ -53,7 +53,7 @@ public class GiocoConsole {
                         return sessione.riprendi(caricata);
                     }
             }
-        } catch (IllegalStateException | IllegalArgumentException e) {
+        } catch (IllegalStateException e) {
             System.out.println("ATTENZIONE: Il salvataggio è danneggiato (" + e.getMessage() + ").");
             System.out.println("Verrà avviata una nuova partita.");
         }

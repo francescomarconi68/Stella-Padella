@@ -6,11 +6,6 @@ import it.unicam.cs.mpgc.rpg138643.logica.Ristorante;
 
 import java.util.Optional;
 
-/**
- * Coordina il ciclo di vita della partita insieme alla sua persistenza,
- * evitando che le diverse interfacce utente (console, GUI) duplichino
- * le regole di caricamento, salvataggio ed eliminazione.
- */
 public class SessioneDiGioco {
     private final RepositoryPartita repository;
     private Partita partita;
@@ -22,19 +17,17 @@ public class SessioneDiGioco {
         this.repository = repository;
     }
 
-    /**
-     * Tenta di caricare e ricostruire una partita salvata non ancora conclusa.
-     *
-     * @return la partita ripristinata, oppure {@link Optional#empty()} se assente o già terminata
-     * @throws IllegalStateException se il salvataggio è corrotto
-     * @throws IllegalArgumentException se i dati salvati violano i vincoli del dominio
-     */
     public Optional<Partita> caricaPartitaInCorso() {
         Optional<DatiSalvataggio> salvataggio = repository.carica();
         if (salvataggio.isEmpty()) {
             return Optional.empty();
         }
-        Partita ripristinata = ConvertitorePartita.ripristinaPartita(salvataggio.get());
+        Partita ripristinata;
+        try {
+            ripristinata = ConvertitorePartita.ripristinaPartita(salvataggio.get());
+        } catch (IllegalArgumentException e) {
+            throw new IllegalStateException("Il salvataggio è danneggiato", e);
+        }
         if (ripristinata.isFinita()) {
             return Optional.empty();
         }
@@ -61,10 +54,6 @@ public class SessioneDiGioco {
         return partita;
     }
 
-    /**
-     * Conclude la serata corrente e aggiorna la persistenza:
-     * elimina il salvataggio se la partita è terminata, altrimenti salva i progressi.
-     */
     public Esito concludiSerata() {
         Partita attiva = getPartita();
         Esito esito = attiva.concludiSerata();
