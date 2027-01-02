@@ -37,7 +37,7 @@ L'AI ha proposto alternative e segnalato problemi; le scelte finali, la scrittur
 
 ---
 
-📌 Per una descrizione più dettagliata dell’uso dell’AI, utilizzare la **[Wiki del repository](https://github.com/francescomarconi68/Stella-Padella/wiki)**.
+📌 Per una descrizione più dettagliata dell’uso dell’AI, utilizzare la **[Wiki del repository](https://github.com/francescomarconi68/Stella-Padella/wiki/Dichiarazione-uso-AI)**.
 
 
 
