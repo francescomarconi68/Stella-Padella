@@ -8,8 +8,9 @@ Il giocatore veste i panni di uno chef che deve completare gli ordini dei client
 ## 🚀 Come eseguire il progetto
 
 ### Prerequisiti
-- Java 25  
-un JDK 17 o superiore installato, per avviare Gradle;
+- Un JDK 17 o superiore installato (serve solo ad avviare Gradle).
+- Non è necessario installare Gradle né Java 25: il Gradle Wrapper scarica
+  automaticamente la versione di Gradle corretta e il JDK 25 richiesto dal progetto.
 
 ### Istruzioni
 
@@ -32,8 +33,10 @@ cd Stella-Padella
 
 ## 🤖 Uso di strumenti di AI
 
-Sono stati utilizzati **Claude (Anthropic)** e **Gemini (Google)** con funzione di **tutor, revisori per progettazione, test e documentazione**.
-L'AI ha proposto alternative e segnalato problemi; alcuni frammenti di codice suggeriti (configurazione Gradle, singoli metodi) sono stati adattati e verificati con i test, le scelte finali, la scrittura del codice e la verifica sono stati svolti personalmente. 
+Sono stati utilizzati **Claude (Anthropic)** e **Gemini (Google)** con funzione di **tutor, revisori per progettazione, test e documentazione**.  
+L'AI ha proposto alternative e segnalato problemi.  
+Alcuni frammenti di codice suggeriti (configurazione Gradle, singoli metodi) sono stati adattati e verificati con i test.  
+Le scelte finali, la scrittura del codice e la verifica sono state svolte personalmente. 
 
 ---
 
