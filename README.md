@@ -1,7 +1,7 @@
-# 📌 Nome del Progetto
+# 📌 Stella o Padella
 
-Breve descrizione del progetto (2-3 righe):  
-Spiega cosa fa il programma e a cosa serve.
+**Stella Padella** è un gioco di ruolo culinario sviluppato in Java.
+Il giocatore veste i panni di uno chef che deve completare gli ordini dei clienti selezionando gli ingredienti entro i turni disponibili per far salire la sua reputazione fino ad arrivare alle 3 Stelle Michelin.
 
 ---
 
@@ -15,7 +15,7 @@ Spiega cosa fa il programma e a cosa serve.
 
 ```bash
 git clone https://github.com/francescomarconi68/Stella-Padella.git 
-cd <nome-cartella>
+cd Stella-Padella
 ```
 
 ### Build del progetto
@@ -32,9 +32,9 @@ cd <nome-cartella>
 
 ## 🤖 Uso di strumenti di AI
 
-Indicare **se e come** sono stati utilizzati strumenti di AI (es. ChatGPT, Copilot, ecc.).
-Descrivere in modo chiaro **per quali attività** e **con quale livello di intervento personale**.
+Sono stati utilizzati **Claude (Anthropic)** e **Gemini (Google)** con funzione di **tutor, revisori per progettazione test e documentazione**. L'AI ha proposto alternative e segnalato problemi; le scelte finali, la scrittura del codice e la verifica sono stati svolti personalmente:
 
+Dichiarazione uso AI
 È importante dimostrare che:
 * il codice è stato **compreso**
 * l’AI è stata usata come **supporto**, non come sostituto
